@@ -9,5 +9,12 @@ export const FIRM = Object.freeze({
 });
 
 export function getWhatsAppUrl(message = 'Olá! Gostaria de agendar uma consulta jurídica.') {
-  return `https://wa.me/${FIRM.phoneNumber}?text=${encodeURIComponent(message)}`;
+  return `${whatsappUrl}?text=${encodeURIComponent(message)}`;
 }
+
+export const whatsappUrl = `https://wa.me/${FIRM.phoneNumber}`;
+
+/** @type {{ nome: string, texto: string, fonte?: string, data?: string }[]} */
+export const avaliacoes = [];
+/** @type {string | null} */
+export const googleReviewUrl = null;

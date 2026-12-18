@@ -28,7 +28,8 @@ export default function Footer() {
               <h3 className="font-serif text-sm font-bold uppercase text-platinum">Navegação</h3>
               <ul className="flex flex-col">
                 {[
-                  ['#hero', 'Início'], ['#areas', 'Áreas de Atuação'], ['#sobre', 'Sobre os Sócios'], ['#contato', 'Contato'],
+                  ['#hero', 'Início'], ['#areas', 'Áreas de Atuação'], ['#sobre', 'Sobre os Sócios'], ['#avaliacoes', 'Avaliações'],
+                  ['#contato', 'Contato'], ['/cartao', 'Cartão de visita'],
                 ].map(([href, label]) => <li key={href}><a href={href} className={LINK_CLASS}>{label}</a></li>)}
               </ul>
             </nav>

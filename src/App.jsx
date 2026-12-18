@@ -8,7 +8,11 @@ import Footer from './components/Footer';
 import WhatsAppFloat from './components/WhatsAppFloat';
 import Reveal from './components/Reveal';
 
-export default function App() {
+import Avaliacoes from './components/Avaliacoes';
+import CartaoVisita from './components/CartaoVisita';
+
+export default function App({ pathname = '/' }) {
+  if (pathname === '/cartao' || pathname === '/cartao/') return <CartaoVisita />;
   return (
     <div className="min-h-screen bg-navy text-ivory flex flex-col font-sans selection:bg-platinum selection:text-navy">
       <a href="#main-content" className="skip-link">Pular para o conteúdo</a>
@@ -24,6 +28,9 @@ export default function App() {
         </Reveal>
         <Reveal>
           <Manifesto />
+        </Reveal>
+        <Reveal>
+          <Avaliacoes />
         </Reveal>
         <Reveal>
           <ContactSection />
