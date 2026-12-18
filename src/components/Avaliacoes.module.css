@@ -1,34 +1,36 @@
-.reviews {
-  background: rgb(var(--color-surface));
-  color: rgb(var(--color-foreground));
-  padding: clamp(2rem,5vw,4rem) 6%;
-  text-align: center;
-  font: 1rem/1.6 Inter,system-ui,sans-serif;
+.panel {
+  max-width: 72rem;
+  margin: auto;
+  padding: clamp(1.25rem,5vw,4rem);
+  background: linear-gradient(120deg,#1a2741,#0c1427);
+  border: 1px solid #bdcce348;
+  border-radius: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
   overflow-wrap: anywhere;
 }
-.reviews h2 {
-  font: 400 clamp(2.2rem,5vw,3.4rem)/1.1 "Playfair Display",Georgia,serif;
-  margin: 0;
+.panel p { margin-top: .75rem; color: #c3d0e2; max-width: 45ch; line-height: 1.7; }
+.panel a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: 1rem;
+  font-weight: 600;
+  font-size: .92rem;
+  background: #d6dfed;
+  color: #0c1427;
+  border-radius: .65rem;
 }
-.reviews p {max-width: 48ch; margin: 1rem auto; color: rgb(var(--color-muted))}
-.reviews a {
-  display: inline-block;
-  color: rgb(var(--color-primary));
-  margin: .3rem;
-  padding: .7rem 1rem;
-  border: 1px solid rgb(var(--color-primary) / 0.25);
-  text-decoration: none;
-  border-radius: 999px;
-}
-.reviews a:hover {background: rgb(var(--color-surface))}
-.reviews a:focus-visible {outline: 3px solid white; outline-offset: 3px}
+.panel a:hover { background: #fff; }
 .grid {
+  flex-basis: 100%;
   display: grid;
   grid-template-columns: repeat(auto-fit,minmax(min(100%,18rem),1fr));
   gap: 1rem;
-  margin: 2rem auto;
-  max-width: 65rem;
 }
-.grid figure {background: rgb(var(--color-background)); text-align: left; margin: 0; padding: 1.5rem}
-.grid blockquote {margin: 0; white-space: pre-line}
-.grid figcaption {margin-top: 1rem; color: rgb(var(--color-primary))}
+.grid figure { background: #090f20; padding: 1.5rem; border-radius: .75rem; }
+.grid figcaption { margin-top: 1rem; color: #c3d0e2; }

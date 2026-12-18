@@ -33,7 +33,7 @@ export default function OfficeMap() {
         )}
       </div>
       <a
-        href={`https://www.google.com/maps/dir/?api=1&destination=${address}`}
+        href={FIRM.mapsUrl}
         target="_blank"
         rel="noopener noreferrer"
         className="flex min-h-11 items-center justify-center gap-2 rounded-xl px-3 py-3 text-center text-sm text-platinum underline-offset-4 hover:underline"

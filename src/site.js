@@ -1,5 +1,7 @@
 export const FIRM = Object.freeze({
   name: 'Bonvino & Pereira Sociedade de Advogados',
+  contactName: 'Base Escritório Bonvino Advocacia',
+  mapsUrl: 'https://share.google/60TgxuZASHUAVJrGP',
   phone: '(11) 91737-6916',
   phoneNumber: '5511917376916',
   email: 'contato@bonvinoepereira.adv.br',
@@ -16,5 +18,3 @@ export const whatsappUrl = `https://wa.me/${FIRM.phoneNumber}`;
 
 /** @type {{ nome: string, texto: string, fonte?: string, data?: string }[]} */
 export const avaliacoes = [];
-/** @type {string | null} */
-export const googleReviewUrl = null;

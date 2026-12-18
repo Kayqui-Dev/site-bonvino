@@ -1,20 +1,13 @@
+import { ArrowLeft, ArrowUpRight, ContactRound, Instagram, MapPin, MessageCircle, Phone, Share2 } from "lucide-react"
 import { useState } from "react"
 import { FIRM, whatsappUrl } from "../site"
 import s from "./CartaoVisita.module.css"
 
 const numero = "+" + FIRM.phoneNumber
-const maps = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(FIRM.address)
-const cargo = "Sócio fundador"
-const socios = [
-  { nome: "Leandro Bonvino", area: "Advocacia Criminal Estratégica" },
-  { nome: "Denilson Pereira", area: "Direito Tributário e Assessoria Empresarial" }
-]
-
-function salvar(nome) {
-  const [primeiro, sobrenome] = nome.split(" ")
+function salvar() {
   const linhas = [
-    "BEGIN:VCARD", "VERSION:3.0", "N:" + sobrenome + ";" + primeiro + ";;;",
-    "FN:" + nome, "ORG:" + FIRM.name, "TITLE:" + cargo,
+    "BEGIN:VCARD", "VERSION:3.0", "N:" + FIRM.contactName + ";;;;",
+    "FN:" + FIRM.contactName, "ORG:" + FIRM.name, "URL:" + FIRM.mapsUrl,
     "TEL;TYPE=WORK,VOICE:" + numero, "EMAIL;TYPE=WORK:" + FIRM.email,
     "END:VCARD", ""
   ]
@@ -22,7 +15,7 @@ function salvar(nome) {
   const url = URL.createObjectURL(blob)
   const a = document.createElement("a")
   a.href = url
-  a.download = nome.replace(" ", "-") + ".vcf"
+  a.download = FIRM.contactName.replaceAll(" ", "-") + ".vcf"
   document.body.appendChild(a)
   a.click()
   a.remove()
@@ -52,29 +45,46 @@ export default function CartaoVisita() {
   return (
     <main className={s.card}>
       <div className={s.sheet}>
-        <a className={s.home} href="/">← Voltar ao site</a>
-        <h1>{FIRM.name}</h1>
-        <p>Atendimento presencial e online · <strong>Plantão criminal 24h</strong></p>
-        <div className={s.people}>
-          {socios.map(({ nome, area }) => (
-            <article key={nome}>
-              <h2>{nome}</h2>
-              <small>{cargo} · OAB/SP</small>
-              <p>{area}</p>
-              <button type="button" aria-label={"Salvar contato de " + nome} onClick={() => salvar(nome)}>Salvar contato ↓</button>
-            </article>
-          ))}
+        <header className={s.hero}>
+          <a className={s.home} href="/"><ArrowLeft size={16}/> Voltar ao site</a>
+          <img src="/brand/logo-bp-320.webp" width="160" height="160" alt={FIRM.name}/>
+          <p className={s.motto}>Ética. Técnica. Proximidade.</p>
+          <h1>Cada história merece um olhar atento</h1>
+          <p>O primeiro passo é uma boa conversa</p>
+          <a className={s.primary} href={whatsappUrl}><MessageCircle/> WhatsApp · +55 {FIRM.phone.replace(/[()]/g, "")}</a>
+          <div className={s.actions}>
+            <button onClick={salvar}><ContactRound/>Salvar contato</button>
+            <button onClick={() => compartilhar(window.location.origin + "/cartao", aviso)}><Share2/>Compartilhar cartão</button>
+            <a href={"tel:" + numero}><Phone/>Ligar</a>
+            <a href={FIRM.instagramUrl}><Instagram/>Instagram</a>
+          </div>
+          <div role="status">{mensagem}</div>
+          <p className={s.signature}>Advocacia técnica e estratégica<br/>São Paulo, SP</p>
+        </header>
+        <div className={s.details}>
+          <section>
+            <p>O escritório</p>
+            <h2>Técnica no Direito.<br/>Proximidade no diálogo.</h2>
+            <div className={s.partners}>
+              {["Leandro Bonvino", "Denilson Pereira"].map(nome => (
+                <figure key={nome}>
+                  <img src={"/brand/socio-" + nome.toLowerCase().replace(" ", "-") + "-320.webp"} alt="" width="160" height="180"/>
+                  <figcaption>{nome}</figcaption>
+                </figure>
+              ))}
+            </div>
+          </section>
+          <section>
+            <h2>Áreas de atuação</h2>
+            <ul>{["Direito Penal", "Direito Tributário", "Direito Societário"].map(area => <li key={area}>{area}</li>)}</ul>
+          </section>
+          <section>
+            <p>Localização</p>
+            <h2>Um encontro em São Paulo</h2>
+            <a className={s.map} href={FIRM.mapsUrl}><MapPin/>Abrir no Google Maps<ArrowUpRight/></a>
+            <a href={"mailto:" + FIRM.email}>{FIRM.email}</a>
+          </section>
         </div>
-        <h2>Contato do escritório</h2>
-        <address>
-          <a href={"tel:" + numero}>Ligar <span>{FIRM.phone}</span></a>
-          <a href={whatsappUrl}>WhatsApp <span>{FIRM.phone}</span></a>
-          <a href={"mailto:" + FIRM.email}>E-mail <span>{FIRM.email}</span></a>
-          <a href={FIRM.instagramUrl}>Instagram <span>{FIRM.instagram}</span></a>
-          <a href={maps}>Como chegar <span>{FIRM.address}</span></a>
-        </address>
-        <button className={s.share} type="button" onClick={() => compartilhar(window.location.origin + window.location.pathname, aviso)}>Compartilhar cartão</button>
-        <div role="status">{mensagem}</div>
       </div>
     </main>
   )

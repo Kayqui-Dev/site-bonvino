@@ -15,7 +15,7 @@ function page(html, pathname, expected) {
 }
 
 const title = 'Cartão de visita | Bonvino &amp; Pereira Sociedade de Advogados';
-const description = 'Atendimento presencial e online. Plantão criminal 24h.';
+const description = 'Advocacia técnica e estratégica em São Paulo, SP. Salve o contato do escritório ou fale pelo WhatsApp.';
 const cardTemplate = template
   .replace(/<title>.*?<\/title>/, `<title>${title}</title>`)
   .replace(/(property="og:title" content=")[^"]+"/, `$1${title}"`)
