@@ -60,7 +60,7 @@ test('menu curto tem rolagem, fecha ao navegar, com Escape e fora dele', async (
   await openSite(page);
   const trigger = page.getByRole('button', { name: 'Abrir menu', exact: true });
   await trigger.click();
-  await expect(trigger).toHaveAttribute('aria-expanded', 'true');
+  await expect(page.getByRole('button', { name: 'Fechar menu', exact: true })).toHaveAttribute('aria-expanded', 'true');
   expect(await page.locator('#mobile-navigation').evaluate((element) => element.scrollHeight > element.clientHeight && element.getBoundingClientRect().bottom <= innerHeight)).toBe(true);
   await page.keyboard.press('Escape');
   await expect(trigger).toBeFocused();
@@ -191,3 +191,23 @@ for (const width of [320, 390, 1024, 1440]) {
     await assertLayout(page);
   });
 }
+
+test('cartão oferece canais oficiais, ligação, vCard e compartilhamento', async ({ page }) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, 'share', { value: async ({ url }) => {
+      document.documentElement.dataset.shared = url;
+    } });
+  });
+  await page.goto('/cartao/');
+  await expect(page.locator('[data-contact="maps"]')).toHaveAttribute('href', FIRM.mapsUrl);
+  await expect(page.locator('[data-contact="instagram"]')).toHaveAttribute('href', FIRM.instagramUrl);
+  expect(await page.locator('[data-contact="whatsapp"]').getAttribute('href')).toContain('https://wa.me/' + FIRM.phoneNumber);
+  await page.getByRole('button', { name: 'Salvar contato ou ligar' }).click();
+  await expect(page.getByRole('link', { name: 'Ligar', exact: true })).toHaveAttribute('href', 'tel:+' + FIRM.phoneNumber);
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Salvar contato', exact: true }).click();
+  expect((await download).suggestedFilename()).toBe(FIRM.contactName.replaceAll(' ', '-') + '.vcf');
+  await page.keyboard.press('Escape');
+  await page.getByRole('button', { name: 'Compartilhar cartão' }).click();
+  await expect(page.locator('html')).toHaveAttribute('data-shared', new URL('/cartao', page.url()).href);
+});

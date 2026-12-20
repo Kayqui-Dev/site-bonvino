@@ -34,3 +34,6 @@
 }
 .grid figure { background: #090f20; padding: 1.5rem; border-radius: .75rem; }
 .grid figcaption { margin-top: 1rem; color: #c3d0e2; }
+
+.panel > div { min-width: 0; }
+.panel :is(h2, p, a) { overflow-wrap: anywhere; }
